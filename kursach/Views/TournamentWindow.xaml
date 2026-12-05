@@ -1,0 +1,134 @@
+﻿<Window x:Class="kursach.Views.TournamentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Турнирная сетка" Height="750" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Стиль прямоугольника (слота команды) -->
+        <Style x:Key="SlotStyle" TargetType="Border">
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+        <!-- Общий стиль выпадающего списка в слоте -->
+        <Style x:Key="SlotComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="ItemsSource" Value="{Binding Teams}"/>
+            <Setter Property="DisplayMemberPath" Value="TeamName"/>
+            <Setter Property="IsEnabled" Value="{Binding IsAdmin}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="5,0"/>
+        </Style>
+        <!-- Стиль соединительной линии -->
+        <Style x:Key="ConnectorStyle" TargetType="Line">
+            <Setter Property="Stroke" Value="Black"/>
+            <Setter Property="StrokeThickness" Value="2"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка: роль и кнопка просмотра команд -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,10" LastChildFill="False">
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                <TextBlock Text="Роль: " FontWeight="Bold" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding UserRole}" VerticalAlignment="Center"/>
+            </StackPanel>
+            <Button DockPanel.Dock="Right" Content="Просмотр команд"
+                    Width="150" Height="30"
+                    Command="{Binding OpenTeamsCommand}"/>
+        </DockPanel>
+
+        <!-- Турнирная сетка -->
+        <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <Canvas Width="970" Height="650">
+
+                <!-- Заголовки раундов (по центру над колонками слотов) -->
+                <TextBlock Canvas.Left="20" Canvas.Top="0" Width="150" TextAlignment="Center" Text="1/4 финала" FontWeight="Bold"/>
+                <TextBlock Canvas.Left="280" Canvas.Top="0" Width="150" TextAlignment="Center" Text="Полуфинал" FontWeight="Bold"/>
+                <TextBlock Canvas.Left="540" Canvas.Top="0" Width="150" TextAlignment="Center" Text="Финал" FontWeight="Bold"/>
+                <TextBlock Canvas.Left="800" Canvas.Top="0" Width="150" TextAlignment="Center" Text="Чемпион" FontWeight="Bold"/>
+
+                <!-- Раунд 1: 8 команд (4 пары) -->
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="50">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[0].SelectedTeam}"/>
+                </Border>
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="110">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[1].SelectedTeam}"/>
+                </Border>
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="210">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[2].SelectedTeam}"/>
+                </Border>
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="270">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[3].SelectedTeam}"/>
+                </Border>
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="370">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[4].SelectedTeam}"/>
+                </Border>
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="430">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[5].SelectedTeam}"/>
+                </Border>
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="530">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[6].SelectedTeam}"/>
+                </Border>
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="590">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[7].SelectedTeam}"/>
+                </Border>
+
+                <!-- Раунд 2: полуфинал (4 слота) -->
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="280" Canvas.Top="80">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding SemiFinal[0].SelectedTeam}"/>
+                </Border>
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="280" Canvas.Top="240">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding SemiFinal[1].SelectedTeam}"/>
+                </Border>
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="280" Canvas.Top="400">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding SemiFinal[2].SelectedTeam}"/>
+                </Border>
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="280" Canvas.Top="560">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding SemiFinal[3].SelectedTeam}"/>
+                </Border>
+
+                <!-- Раунд 3: финал (2 слота) -->
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="540" Canvas.Top="160">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding Final[0].SelectedTeam}"/>
+                </Border>
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="540" Canvas.Top="480">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding Final[1].SelectedTeam}"/>
+                </Border>
+
+                <!-- Чемпион -->
+                <Border Style="{StaticResource SlotStyle}" Canvas.Left="800" Canvas.Top="320">
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding ChampionSlot.SelectedTeam}"/>
+                </Border>
+
+                <!-- Линии: раунд 1 -> раунд 2 -->
+                <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="70" X2="280" Y2="100"/>
+                <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="130" X2="280" Y2="100"/>
+                <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="230" X2="280" Y2="260"/>
+                <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="290" X2="280" Y2="260"/>
+                <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="390" X2="280" Y2="420"/>
+                <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="450" X2="280" Y2="420"/>
+                <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="550" X2="280" Y2="580"/>
+                <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="610" X2="280" Y2="580"/>
+
+                <!-- Линии: раунд 2 -> финал -->
+                <Line Style="{StaticResource ConnectorStyle}" X1="430" Y1="100" X2="540" Y2="180"/>
+                <Line Style="{StaticResource ConnectorStyle}" X1="430" Y1="260" X2="540" Y2="180"/>
+                <Line Style="{StaticResource ConnectorStyle}" X1="430" Y1="420" X2="540" Y2="500"/>
+                <Line Style="{StaticResource ConnectorStyle}" X1="430" Y1="580" X2="540" Y2="500"/>
+
+                <!-- Линии: финал -> чемпион -->
+                <Line Style="{StaticResource ConnectorStyle}" X1="690" Y1="180" X2="800" Y2="340"/>
+                <Line Style="{StaticResource ConnectorStyle}" X1="690" Y1="500" X2="800" Y2="340"/>
+
+            </Canvas>
+        </ScrollViewer>
+    </Grid>
+</Window>
