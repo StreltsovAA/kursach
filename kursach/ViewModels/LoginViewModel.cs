@@ -63,23 +63,25 @@ namespace kursach.ViewModels
         private void LoginAsAdmin()
         {
             string role = DatabaseService.Authenticate(Login, Password);
-            if (role == "Admin")
+
+            if (role == "Admin") 
             {
                 OpenTournamentWindow("Admin");
             }
             else
             {
-                ErrorMessage = "Неверный логин или пароль";
+                ErrorMessage = "Неверный логин или пароль"; 
             }
         }
 
         private void OpenTournamentWindow(string role)
         {
-            MockDataService.LoadFromDatabase();
+            MockDataService.LoadFromDatabase(); 
 
-            TournamentWindow tournamentWindow = new TournamentWindow(role);
-            tournamentWindow.Show();
+            TournamentWindow tournamentWindow = new TournamentWindow(role); // создать окно сетки
+            tournamentWindow.Show();                                        // показать 
 
+            // Закрыть окно авторизации
             foreach (Window window in Application.Current.Windows)
             {
                 if (window is LoginView)

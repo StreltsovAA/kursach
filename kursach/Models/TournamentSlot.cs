@@ -19,5 +19,19 @@ namespace kursach.Models
                 }
             }
         }
+
+        private int _score;
+        public int Score
+        {
+            get => _score;
+            set
+            {
+                if (_score != value)
+                {
+                    _score = value;
+                    OnPropertyChanged(nameof(Score));
+                }
+            }
+        }
     }
 }

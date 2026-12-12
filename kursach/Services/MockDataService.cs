@@ -8,6 +8,7 @@ namespace kursach.Services
     {
         public static ObservableCollection<Team> Teams { get; } = new ObservableCollection<Team>();
 
+        // Клетки сетки по раундам
         public static ObservableCollection<TournamentSlot> FirstRound { get; } = new ObservableCollection<TournamentSlot>();
         public static ObservableCollection<TournamentSlot> SemiFinal { get; } = new ObservableCollection<TournamentSlot>();
         public static ObservableCollection<TournamentSlot> Final { get; } = new ObservableCollection<TournamentSlot>();
@@ -15,11 +16,12 @@ namespace kursach.Services
 
         public static void LoadFromDatabase()
         {
-            Teams.Clear();
-            FirstRound.Clear();
+            Teams.Clear();       
+            FirstRound.Clear(); 
             SemiFinal.Clear();
             Final.Clear();
 
+            // Команды с игроками и историями
             List<Team> teams = DatabaseService.LoadTeams();
             foreach (Team team in teams)
                 Teams.Add(team);
@@ -38,21 +40,23 @@ namespace kursach.Services
             }
         }
 
+        // Разложить загруженные клетки в коллекцию, привязав объекты команд
         private static void FillSlots(ObservableCollection<TournamentSlot> target, List<TournamentSlot> loaded, List<Team> teams)
         {
             foreach (TournamentSlot slot in loaded)
             {
-                slot.SelectedTeam = FindTeamById(teams, slot.SelectedTeamId);
+                slot.SelectedTeam = FindTeamById(teams, slot.SelectedTeamId); // null, если клетка пустая
                 target.Add(slot);
             }
         }
 
+        // Найти команду по номеру
         private static Team FindTeamById(List<Team> teams, int? id)
         {
             if (id == null) return null;
             foreach (Team team in teams)
             {
-                if (team.Id == id.Value)
+                if (team.Id == id.Value) 
                     return team;
             }
             return null;

@@ -8,7 +8,7 @@ namespace kursach
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-            DatabaseService.Initialize();
+            DatabaseService.Initialize();// создать файл базы, таблицы и демо-данные
         }
     }
 }

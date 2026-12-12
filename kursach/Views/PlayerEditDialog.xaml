@@ -1,0 +1,28 @@
+﻿<Window x:Class="kursach.Views.PlayerEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Изменение игрока" Height="240" Width="320"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Имя игрока:" Margin="0,0,0,5"/>
+        <TextBox x:Name="NameBox" Grid.Row="1" Height="25" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="2" Text="Команда:" Margin="0,0,0,5"/>
+        <ComboBox x:Name="TeamBox" Grid.Row="3" Height="25" Margin="0,0,0,12"
+                  DisplayMemberPath="TeamName"/>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="ОК" Width="80" Height="28" Margin="0,0,8,0" Click="OkButton_Click"/>
+            <Button Content="Отмена" Width="80" Height="28" Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -5,7 +5,6 @@
         WindowStartupLocation="CenterScreen">
 
     <Window.Resources>
-        <!-- Стиль прямоугольника (слота команды) -->
         <Style x:Key="SlotStyle" TargetType="Border">
             <Setter Property="Width" Value="150"/>
             <Setter Property="Height" Value="40"/>
@@ -13,7 +12,6 @@
             <Setter Property="BorderThickness" Value="2"/>
             <Setter Property="Background" Value="White"/>
         </Style>
-        <!-- Общий стиль выпадающего списка в слоте -->
         <Style x:Key="SlotComboBoxStyle" TargetType="ComboBox">
             <Setter Property="ItemsSource" Value="{Binding Teams}"/>
             <Setter Property="DisplayMemberPath" Value="TeamName"/>
@@ -21,7 +19,14 @@
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="Margin" Value="5,0"/>
         </Style>
-        <!-- Стиль соединительной линии -->
+        <Style x:Key="ScoreBoxStyle" TargetType="TextBox">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,5,0"/>
+            <Setter Property="IsEnabled" Value="{Binding IsAdmin}"/>
+        </Style>
         <Style x:Key="ConnectorStyle" TargetType="Line">
             <Setter Property="Stroke" Value="Black"/>
             <Setter Property="StrokeThickness" Value="2"/>
@@ -34,7 +39,6 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Шапка: роль и кнопка просмотра команд -->
         <DockPanel Grid.Row="0" Margin="0,0,0,10" LastChildFill="False">
             <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
                 <TextBlock Text="Роль: " FontWeight="Bold" VerticalAlignment="Center"/>
@@ -43,72 +47,116 @@
             <Button DockPanel.Dock="Right" Content="Просмотр команд"
                     Width="150" Height="30"
                     Command="{Binding OpenTeamsCommand}"/>
+            <Button DockPanel.Dock="Right" Content="Сохранить результаты"
+                    Width="160" Height="30" Margin="0,0,10,0"
+                    Command="{Binding SaveResultsCommand}"/>
+            <TextBlock DockPanel.Dock="Right" Text="{Binding SaveStatus}"
+                       Foreground="Green" VerticalAlignment="Center" Margin="0,0,10,0"/>
         </DockPanel>
 
-        <!-- Турнирная сетка -->
         <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
             <Canvas Width="970" Height="650">
 
-                <!-- Заголовки раундов (по центру над колонками слотов) -->
                 <TextBlock Canvas.Left="20" Canvas.Top="0" Width="150" TextAlignment="Center" Text="1/4 финала" FontWeight="Bold"/>
                 <TextBlock Canvas.Left="280" Canvas.Top="0" Width="150" TextAlignment="Center" Text="Полуфинал" FontWeight="Bold"/>
                 <TextBlock Canvas.Left="540" Canvas.Top="0" Width="150" TextAlignment="Center" Text="Финал" FontWeight="Bold"/>
                 <TextBlock Canvas.Left="800" Canvas.Top="0" Width="150" TextAlignment="Center" Text="Чемпион" FontWeight="Bold"/>
 
-                <!-- Раунд 1: 8 команд (4 пары) -->
+                <!-- Раунд 1: команды выбираются, счёт вводится -->
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="50">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[0].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" SelectedItem="{Binding FirstRound[0].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding FirstRound[0].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="110">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[1].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" SelectedItem="{Binding FirstRound[1].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding FirstRound[1].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="210">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[2].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" SelectedItem="{Binding FirstRound[2].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding FirstRound[2].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="270">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[3].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" SelectedItem="{Binding FirstRound[3].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding FirstRound[3].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="370">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[4].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" SelectedItem="{Binding FirstRound[4].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding FirstRound[4].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="430">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[5].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" SelectedItem="{Binding FirstRound[5].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding FirstRound[5].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="530">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[6].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" SelectedItem="{Binding FirstRound[6].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding FirstRound[6].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="20" Canvas.Top="590">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding FirstRound[7].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" SelectedItem="{Binding FirstRound[7].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding FirstRound[7].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
 
-                <!-- Раунд 2: полуфинал (4 слота) -->
+                <!-- Полуфинал: команды приходят автоматически, счёт вводится -->
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="280" Canvas.Top="80">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding SemiFinal[0].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" IsEnabled="False" SelectedItem="{Binding SemiFinal[0].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding SemiFinal[0].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="280" Canvas.Top="240">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding SemiFinal[1].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" IsEnabled="False" SelectedItem="{Binding SemiFinal[1].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding SemiFinal[1].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="280" Canvas.Top="400">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding SemiFinal[2].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" IsEnabled="False" SelectedItem="{Binding SemiFinal[2].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding SemiFinal[2].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="280" Canvas.Top="560">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding SemiFinal[3].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" IsEnabled="False" SelectedItem="{Binding SemiFinal[3].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding SemiFinal[3].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
 
-                <!-- Раунд 3: финал (2 слота) -->
+                <!-- Финал: команды автоматически, счёт вводится -->
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="540" Canvas.Top="160">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding Final[0].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" IsEnabled="False" SelectedItem="{Binding Final[0].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding Final[0].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="540" Canvas.Top="480">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding Final[1].SelectedTeam}"/>
+                    <StackPanel Orientation="Horizontal">
+                        <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="100" IsEnabled="False" SelectedItem="{Binding Final[1].SelectedTeam}"/>
+                        <TextBox Style="{StaticResource ScoreBoxStyle}" Text="{Binding Final[1].Score, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
                 </Border>
 
-                <!-- Чемпион -->
+                <!-- Чемпион: только автоматически -->
                 <Border Style="{StaticResource SlotStyle}" Canvas.Left="800" Canvas.Top="320">
-                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" SelectedItem="{Binding ChampionSlot.SelectedTeam}"/>
+                    <ComboBox Style="{StaticResource SlotComboBoxStyle}" Width="130" IsEnabled="False" SelectedItem="{Binding ChampionSlot.SelectedTeam}"/>
                 </Border>
 
-                <!-- Линии: раунд 1 -> раунд 2 -->
                 <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="70" X2="280" Y2="100"/>
                 <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="130" X2="280" Y2="100"/>
                 <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="230" X2="280" Y2="260"/>
@@ -118,13 +166,11 @@
                 <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="550" X2="280" Y2="580"/>
                 <Line Style="{StaticResource ConnectorStyle}" X1="170" Y1="610" X2="280" Y2="580"/>
 
-                <!-- Линии: раунд 2 -> финал -->
                 <Line Style="{StaticResource ConnectorStyle}" X1="430" Y1="100" X2="540" Y2="180"/>
                 <Line Style="{StaticResource ConnectorStyle}" X1="430" Y1="260" X2="540" Y2="180"/>
                 <Line Style="{StaticResource ConnectorStyle}" X1="430" Y1="420" X2="540" Y2="500"/>
                 <Line Style="{StaticResource ConnectorStyle}" X1="430" Y1="580" X2="540" Y2="500"/>
 
-                <!-- Линии: финал -> чемпион -->
                 <Line Style="{StaticResource ConnectorStyle}" X1="690" Y1="180" X2="800" Y2="340"/>
                 <Line Style="{StaticResource ConnectorStyle}" X1="690" Y1="500" X2="800" Y2="340"/>
 

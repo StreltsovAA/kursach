@@ -32,8 +32,9 @@
             <DockPanel Grid.Column="0" Margin="5">
                 <TextBlock DockPanel.Dock="Top" Text="Команды" FontWeight="Bold" Margin="0,0,0,5"/>
                 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,5,0,0">
-                    <Button Content="Добавить" Command="{Binding AddTeamCommand}" Width="100" Margin="0,0,5,0"/>
-                    <Button Content="Удалить" Command="{Binding RemoveTeamCommand}" Width="100"/>
+                    <Button Content="Добавить" Command="{Binding AddTeamCommand}" Width="90" Margin="0,0,5,0"/>
+                    <Button Content="Изменить" Command="{Binding EditTeamCommand}" Width="90" Margin="0,0,5,0"/>
+                    <Button Content="Удалить" Command="{Binding RemoveTeamCommand}" Width="90"/>
                 </StackPanel>
                 <ListBox ItemsSource="{Binding Teams}"
                          SelectedItem="{Binding SelectedTeam}"
@@ -44,8 +45,9 @@
             <DockPanel Grid.Column="1" Margin="5">
                 <TextBlock DockPanel.Dock="Top" Text="Игроки выбранной команды" FontWeight="Bold" Margin="0,0,0,5"/>
                 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,5,0,0">
-                    <Button Content="Добавить" Command="{Binding AddPlayerCommand}" Width="100" Margin="0,0,5,0"/>
-                    <Button Content="Удалить" Command="{Binding RemovePlayerCommand}" Width="100"/>
+                    <Button Content="Добавить" Command="{Binding AddPlayerCommand}" Width="90" Margin="0,0,5,0"/>
+                    <Button Content="Изменить" Command="{Binding EditPlayerCommand}" Width="90" Margin="0,0,5,0"/>
+                    <Button Content="Удалить" Command="{Binding RemovePlayerCommand}" Width="90"/>
                 </StackPanel>
                 <ListBox ItemsSource="{Binding SelectedTeam.Players}"
                          SelectedItem="{Binding SelectedPlayer}">
